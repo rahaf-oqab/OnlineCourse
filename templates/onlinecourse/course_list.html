@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Courses | OnlineCourse{% endblock %}
+{% block content %}
+<h1 class="mb-4">Available Courses</h1>
+<div class="row g-4">
+{% for course in courses %}
+  <div class="col-md-6 col-lg-4"><div class="card h-100 shadow-sm"><div class="card-body">
+    <h5 class="card-title">{{ course.title }}</h5><p class="card-text">{{ course.description|truncatewords:25 }}</p>
+    <a class="btn btn-primary" href="{% url 'onlinecourse:course_details' course.id %}">View course</a>
+  </div></div></div>
+{% empty %}<p>No courses have been added yet. Add one from the Django admin.</p>{% endfor %}
+</div>
+{% endblock %}
