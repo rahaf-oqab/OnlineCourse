@@ -1,6 +1,14 @@
 
 from django.contrib import admin
-from .models import Course, Lesson, Question, Choice, Submission, SubmittedAnswer
+from .models import (
+    Course,
+    Lesson,
+    Question,
+    Choice,
+    Submission,
+    SubmittedAnswer,
+    Enrollment,
+)
 
 
 class LessonInline(admin.TabularInline):
@@ -52,3 +60,9 @@ class SubmissionAdmin(admin.ModelAdmin):
 @admin.register(SubmittedAnswer)
 class SubmittedAnswerAdmin(admin.ModelAdmin):
     list_display = ("submission", "question", "selected_choice", "is_correct")
+
+
+@admin.register(Enrollment)
+class EnrollmentAdmin(admin.ModelAdmin):
+    list_display = ("user", "course", "date_enrolled", "mode", "rating")
+    list_filter = ("mode",)

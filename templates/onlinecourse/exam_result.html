@@ -1,16 +1,101 @@
+```django
 {% extends "base.html" %}
+
 {% block title %}Exam Result{% endblock %}
+
 {% block content %}
-<div class="card text-center shadow-sm"><div class="card-body p-5">
-  {% if submission.total_questions and submission.percentage >= 50 %}
-    <div class="display-5 mb-3">🎉 Congratulations!</div>
-    <h1 class="text-success">You passed the practice exam.</h1>
-  {% else %}
-    <div class="display-5 mb-3">Keep practicing!</div>
-    <h1 class="text-primary">Your result is ready.</h1>
-  {% endif %}
-  <p class="lead mt-4">Your score: <strong>{{ submission.score }} / {{ submission.total_questions }}</strong></p>
-  <p>Percentage: <strong>{{ submission.percentage }}%</strong></p>
-  <a class="btn btn-primary mt-3" href="{% url 'onlinecourse:course_details' submission.course.id %}">Back to course</a>
-</div></div>
+
+<div class="container mt-4">
+
+    <div class="card text-center shadow-sm mb-4">
+        <div class="card-body p-5">
+
+            {% if submission.total_questions and submission.percentage >= 50 %}
+                <div class="display-5 mb-3">🎉 Congratulations!</div>
+                <h1 class="text-success">You passed the practice exam.</h1>
+            {% else %}
+                <div class="display-5 mb-3">Keep practicing!</div>
+                <h1 class="text-primary">Your result is ready.</h1>
+            {% endif %}
+
+            <p class="lead mt-4">
+                Your score:
+                <strong>{{ submission.score }} / {{ submission.total_questions }}</strong>
+            </p>
+
+            <p>
+                Percentage:
+                <strong>{{ submission.percentage }}%</strong>
+            </p>
+
+        </div>
+    </div>
+
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header">
+            <h2 class="h4 mb-0">Exam Results</h2>
+        </div>
+
+        <div class="card-body">
+
+            {% for answer in answers %}
+
+                <div class="border rounded p-3 mb-4">
+
+                    <h3 class="h5">
+                        Question {{ forloop.counter }}:
+                        {{ answer.question.text }}
+                    </h3>
+
+                    <p class="mb-2">
+                        <strong>Your answer:</strong>
+
+                        {% if answer.selected_choice %}
+                            {{ answer.selected_choice.text }}
+                        {% else %}
+                            No answer selected
+                        {% endif %}
+                    </p>
+
+                    <p class="mb-2">
+                        <strong>Correct answer:</strong>
+
+                        {% for choice in answer.question.choices.all %}
+                            {% if choice.is_correct %}
+                                {{ choice.text }}
+                            {% endif %}
+                        {% endfor %}
+                    </p>
+
+                    {% if answer.is_correct %}
+                        <span class="badge bg-success">
+                            Correct
+                        </span>
+                    {% else %}
+                        <span class="badge bg-danger">
+                            Incorrect
+                        </span>
+                    {% endif %}
+
+                </div>
+
+            {% empty %}
+
+                <p>No answer details are available.</p>
+
+            {% endfor %}
+
+        </div>
+    </div>
+
+
+    <a class="btn btn-primary mb-4"
+       href="{% url 'onlinecourse:course_details' submission.course.id %}">
+        Back to course
+    </a>
+
+</div>
+
 {% endblock %}
+```
