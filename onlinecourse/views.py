@@ -12,7 +12,7 @@ def course_details(request, course_id):
     return render(request, "onlinecourse/course_details_bootstrap.html", {"course": course})
 
 @login_required
-def take_exam(request, course_id):
+def submit(request, course_id):
     course = get_object_or_404(Course, pk=course_id)
     questions = course.questions.prefetch_related("choices").all()
 
